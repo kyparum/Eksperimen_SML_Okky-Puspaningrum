@@ -1,0 +1,68 @@
+{
+  "features": [
+    "ph",
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity"
+  ],
+  "median": {
+    "ph": 7.035036795196814,
+    "Hardness": 196.92806093779086,
+    "Solids": 20866.335842223954,
+    "Chloramines": 7.118161983426347,
+    "Sulfate": 333.073545745888,
+    "Conductivity": 424.94133573042495,
+    "Organic_carbon": 14.214779561341032,
+    "Trihalomethanes": 66.56570894421057,
+    "Turbidity": 3.9696018473949692
+  },
+  "lower": {
+    "ph": 3.8875048070073013,
+    "Hardness": 118.4279492765894,
+    "Solids": -1956.4180616652247,
+    "Chloramines": 3.13841286061981,
+    "Sulfate": 268.1456052874585,
+    "Conductivity": 192.43265538763328,
+    "Organic_carbon": 5.321613093559253,
+    "Trihalomethanes": 26.33782437549437,
+    "Turbidity": 1.856422068453255
+  },
+  "upper": {
+    "ph": 10.259576724191101,
+    "Hardness": 275.22989913204435,
+    "Solids": 44617.796410151044,
+    "Chloramines": 11.097194392145546,
+    "Sulfate": 399.15342983179,
+    "Conductivity": 659.1153237015938,
+    "Organic_carbon": 23.27380103640824,
+    "Trihalomethanes": 106.3500008453282,
+    "Turbidity": 6.078250605876446
+  },
+  "mean": {
+    "ph": 7.075261457658129,
+    "Hardness": 196.5530024764824,
+    "Solids": 21829.544154608044,
+    "Chloramines": 7.114930131618433,
+    "Sulfate": 333.78978735346084,
+    "Conductivity": 427.8418699525326,
+    "Organic_carbon": 14.272967295887334,
+    "Trihalomethanes": 66.1806224464892,
+    "Turbidity": 3.9737383574799723
+  },
+  "std": {
+    "ph": 1.3898339959897188,
+    "Hardness": 31.654701759756655,
+    "Solids": 8576.785411209323,
+    "Chloramines": 1.5620412452757477,
+    "Sulfate": 31.56978431226692,
+    "Conductivity": 80.66172623483716,
+    "Organic_carbon": 3.2799535639180353,
+    "Trihalomethanes": 15.488936519830986,
+    "Turbidity": 0.7766141352134374
+  }
+}

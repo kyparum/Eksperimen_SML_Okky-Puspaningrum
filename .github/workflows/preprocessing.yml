@@ -1,0 +1,73 @@
+name: Preprocessing Dataset
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "water_potability_raw/**"
+      - "preprocessing/automate_Okky-Puspaningrum.py"
+      - ".github/workflows/preprocessing.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "water_potability_raw/**"
+      - "preprocessing/automate_Okky-Puspaningrum.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  preprocess:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12.7
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.7"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas==2.2.3 numpy==1.26.4 scikit-learn==1.5.2
+
+      - name: Run automated preprocessing
+        working-directory: preprocessing
+        run: |
+          python automate_Okky-Puspaningrum.py \
+            --input ../water_potability_raw/water_potability.csv \
+            --output water_potability_preprocessing
+
+      - name: Validate processed dataset
+        working-directory: preprocessing
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          for name in ("train", "test"):
+              df = pd.read_csv(f"water_potability_preprocessing/water_potability_{name}.csv")
+              assert df.isna().sum().sum() == 0, f"{name}: masih ada missing value"
+              assert "Potability" in df.columns, f"{name}: kolom target hilang"
+              print(name, df.shape, "OK")
+          PY
+
+      - name: Upload processed dataset as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: water_potability_preprocessing
+          path: preprocessing/water_potability_preprocessing/
+
+      - name: Commit processed dataset back to repository
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preprocessing/water_potability_preprocessing
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan pada dataset hasil preprocessing."
+          else
+            git commit -m "chore: update dataset hasil preprocessing [skip ci]"
+            git push
+          fi
